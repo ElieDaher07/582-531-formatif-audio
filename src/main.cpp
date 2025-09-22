@@ -22,16 +22,18 @@ void loop() {
   int maLectureAnalogique = analogRead(MA_BROCHE_ANGLE);
   
 
-  monOsc.sendInt( "/bouton" , maLectureBouton); // <------ Le nouveau "print" qui remplace serial.print pr le MicroOscSlip
-  monOsc.sendInt( "/analog" , maLectureAnalogique); // Pr le analog
+  monOsc.sendInt( "/but" , maLectureBouton); // Pr le bouton
+  monOsc.sendInt( "/pot" , maLectureAnalogique); // Pr le analog
 
-  // Serial.println(maLectureBouton);
-  // On enlève le serial print pcq dès qu'on utilise OSC slip, il faut le faire
-  // info: https://t-o-f.info/aide/#/microosc/initialisation/
+  delay(50);
 
-  delay(100);
+  if (maLectureAnalogique > 4095 / 2) {
+    pixelAtom = CRGB(0, 0, 255);
+  } else {
+    pixelAtom = CRGB(255, 255, 0);
+  }
 
-  pixelAtom = CRGB(0, millis() % 255, 0);
+
   FastLED.show();
   
 }
